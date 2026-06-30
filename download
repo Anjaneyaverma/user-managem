@@ -1,0 +1,27 @@
+import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
+import Navigation from "./components/Navigation";
+import UserDetail from "./components/UserDetail";
+import UserForm from "./components/UserForm";
+import UserList from "./components/UserList";
+
+/**
+ * Main App component
+ * Sets up routing for the user management application
+ */
+const App = () => {
+  return (
+    <Router>
+      <Navigation />
+      <div className="container">
+        <Routes>
+          <Route path="/" element={<UserList />} />
+          <Route path="/create" element={<UserForm />} />
+          <Route path="/edit/:id" element={<UserForm isEdit={true} />} />
+          <Route path="/user/:id" element={<UserDetail />} />
+        </Routes>
+      </div>
+    </Router>
+  );
+};
+
+export default App;
